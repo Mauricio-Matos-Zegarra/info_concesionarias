@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ford Centro - Concesionarias</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .rating {
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .star {
+      font-size: 1.5rem;
+      color: lightgray;
+      transition: color 0.2s;
+    }
+    .star.selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="../ford.html">Volver a Ford</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container mt-4">
+    <h2 class="text-center mb-4">Concesionarias de Ford Centro</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Concesionaria 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fordc.jpg" class="card-img-top" alt="Concesionaria 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Maipú Ford</h5>
+            <p class="card-text">Av. Colón 4085, X5003 Córdoba</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_centr/ford1.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating" data-id="ford1">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford1">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fordc2.jpg" class="card-img-top" alt="Concesionaria 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Long Automotores</h5>
+            <p class="card-text">Av. Int. O. Zobboli 128, S2300 Rafaela, Santa Fe</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_centr/ford2.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating" data-id="ford2">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford2">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fordc3.jpg" class="card-img-top" alt="Concesionaria 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Escobar Ford Paraná</h5>
+            <p class="card-text">Av. Almafuerte 1140, E3102SLY Paraná, Entre Ríos</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_centr/ford3.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating" data-id="ford3">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford3">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="../ford.html" class="btn btn-secondary">Volver</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <p>&copy; 2023 Concesionarias de Autos. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.querySelectorAll(".rating").forEach(rating => {
+      const stars = rating.querySelectorAll(".star");
+      const concesionariaId = rating.getAttribute("data-id");
+      const ratingText = document.getElementById("rating-" + concesionariaId);
+
+      stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+          stars.forEach((s, i) => {
+            s.classList.toggle("selected", i <= index);
+          });
+          const score = index + 1;
+          ratingText.textContent = "Puntuación: " + score + "/5";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

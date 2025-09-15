@@ -1,0 +1,139 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiat AutoSur - Concesionarias</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .rating {
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .star {
+      font-size: 1.5rem;
+      color: lightgray;
+      transition: color 0.2s;
+    }
+    .star.selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="../ford.html">Volver a Ford</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container mt-4">
+    <h2 class="text-center mb-4">Concesionarias de Ford Sur</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Concesionaria 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fords.jpg" class="card-img-top" alt="Concesionaria Fiat 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Del Sol Automotor • Ford</h5>
+            <p class="card-text">Av. Hipólito Yrigoyen 2045, U9003 Comodoro Rivadavia, Chubut</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_sur/ford1.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating mt-3" data-id="ford1">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford1">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fords2.jpg" class="card-img-top" alt="Concesionaria Fiat 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">PEDRO CORRADI - Ford</h5>
+            <p class="card-text">9 de Julio 183, U9100 Trelew, Chubut</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_sur/ford2.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating mt-3" data-id="ford2">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford2">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/fords3.jpg" class="card-img-top" alt="Concesionaria Fiat 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Arauco SACIF</h5>
+            <p class="card-text">Eugenio Perticone 2505, Q8300 Neuquén</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_ford/cons_sur/ford3.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="rating mt-3" data-id="ford3">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+            <p class="mt-2" id="rating-ford3">Puntuación: 0/5</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="../ford.html" class="btn btn-secondary">Volver</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <p>&copy; 2023 Concesionarias de Autos. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.querySelectorAll(".rating").forEach(rating => {
+      const stars = rating.querySelectorAll(".star");
+      const concesionariaId = rating.getAttribute("data-id");
+      const ratingText = document.getElementById("rating-" + concesionariaId);
+
+      stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+          stars.forEach((s, i) => {
+            s.classList.toggle("selected", i <= index);
+          });
+          const score = index + 1;
+          ratingText.textContent = "Puntuación: " + score + "/5";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

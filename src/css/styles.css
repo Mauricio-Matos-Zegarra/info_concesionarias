@@ -1,0 +1,279 @@
+/* -------------------------
+   styles.css — Concesionarias
+   Basado en Bootstrap 5.3
+   Mobile-first, responsive
+   ------------------------- */
+
+/* Variables globales */
+:root{
+  --brand-green: #0065ed; /* 🔵 reemplazado el verde por azul */
+  --brand-dark: #0b0f12;
+  --muted: #6c757d;
+  --card-radius: 12px;
+  --shadow-soft: 0 6px 18px rgba(11,15,18,0.06);
+  --shadow-strong: 0 10px 30px rgba(11,15,18,0.12);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Base */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+main {
+  flex: 1; /* ocupa el espacio disponible para empujar el footer al fondo */
+}
+
+/* Utility overrides */
+.container {
+  max-width: 1150px;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--brand-dark) !important;
+  box-shadow: 0 3px 12px rgba(2,6,23,0.35);
+}
+.navbar .navbar-brand {
+  color: var(--brand-green) !important;
+  font-size: 1.25rem;
+  letter-spacing: .2px;
+}
+.navbar .nav-link {
+  color: rgba(255,255,255,0.9) !important;
+  transition: color .15s ease, transform .12s ease;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--brand-green) !important;
+  transform: translateY(-1px);
+}
+
+/* Dropdown items (menu superior) */
+.dropdown-menu {
+  border-radius: 10px;
+  padding: .4rem;
+  min-width: 200px;
+}
+.dropdown-item {
+  border-radius: 8px;
+}
+.dropdown-item:hover, .dropdown-item:focus {
+  background: rgba(0,101,237,0.08); /* azul translúcido */
+  color: #0b0f12;
+  text-decoration: none;
+}
+
+/* HERO / TÍTULO */
+h2.text-center.mb-4 {
+  font-weight: 700;
+  color: #0b1720;
+  margin-top: .5rem;
+  margin-bottom: 1rem;
+}
+
+/* CONCESIONARIAS - CARD STYLES */
+.card {
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-soft);
+  transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+.card .card-img-top {
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+  height: 200px;      /* 👈 altura uniforme */
+  object-fit: cover;  /* 👈 recorte sin deformar */
+  width: 100%;
+}
+.card .card-body {
+  padding: 1rem;
+}
+
+/* Títulos de tarjeta */
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: .4rem;
+}
+
+/* Botones personalizados */
+.btn-outline-success {
+  border-width: 1.6px;
+  border-color: var(--brand-green) !important;
+  color: var(--brand-green) !important;
+  transition: background .15s ease, color .12s ease, transform .12s ease;
+}
+.btn-outline-success:hover, .btn-outline-success:focus {
+  background: var(--brand-green);
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* 🔵 Botones principales (Ver Información) */
+.btn-primary {
+  background: #0065ed;                /* azul sólido */
+  border: none;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 101, 237, 0.25);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: #0050ba;                /* azul más oscuro en hover */
+  transform: translateY(-2px);
+}
+
+/* GRID: ajustar altura de card y centrado */
+.concesionaria .card {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.concesionaria .card .card-body {
+  margin-top: auto;
+}
+
+/* SECCIÓN AUTOS (vista dinámica) */
+#autos {
+  min-height: 60vh;
+  padding-bottom: 2rem;
+}
+#autos .card h5.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+#autos .card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+/* Info principal de concesionaria (tarjeta grande) */
+.card.border-success {
+  border-width: 1.5px !important;
+}
+.card.border-success .card-header {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Contenedores y espaciados */
+.row.g-4 {
+  gap: 1.25rem;
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(180deg, #0b0f12, #071018);
+  color: rgba(255,255,255,0.9);
+  padding: 1.6rem 0;
+}
+footer p { margin: 0; font-size: .95rem; }
+
+/* FORM / TEXTAREA (modals de comentario) */
+.modal-content {
+  border-radius: 12px;
+}
+.modal-body textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* BOTÓN VOLVER fijado en móviles */
+#volver {
+  width: 220px;
+}
+
+/* ACCESIBILIDAD (focus) */
+a:focus, button:focus, .dropdown-item:focus {
+  outline: 3px solid rgba(0,101,237,0.18);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* SMALL SCREENS (mobile) */
+@media (max-width: 575.98px) {
+  .navbar .navbar-brand { font-size: 1.05rem; }
+  .card .card-img-top { height: 140px; }
+  .card .card-body { padding: .85rem; }
+  #autos .card .card-img-top { height: 140px; }
+  .concesionaria .card { min-height: auto; }
+  .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+  #volver { width: 100%; }
+}
+
+/* MEDIUM SCREENS */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .card .card-img-top { height: 160px; }
+  #autos .card .card-img-top { height: 160px; }
+}
+
+/* LARGE SCREENS */
+@media (min-width: 992px) {
+  .card .card-img-top { height: 200px; }
+  #autos { padding-top: 1.5rem; }
+}
+
+/* EXTRA STYLES: placeholders si falta imagen */
+img[alt*="Concesionaria"], img[alt*="Fiat"], img[alt*="Toyota"], img[alt*="Chevrolet"], img[alt*="Ford"] {
+  background: linear-gradient(90deg, #eceff1, #f8fafc);
+}
+
+/* pequeñas animaciones para 'Ver detalles' */
+a.btn.btn-outline-success {
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+a.btn.btn-outline-success:hover { transform: translateY(-3px); }
+
+/* Prevent large text overflow */
+.card-text, p { word-wrap: break-word; }
+
+/* ✅ NUEVO: Forzar cards en fila horizontal */
+.concesionarias-container {
+  display: flex;
+  flex-wrap: wrap;   /* permite que bajen a la siguiente línea si no entran */
+  justify-content: center; /* centra horizontalmente */
+  gap: 1.25rem; /* mismo espaciado que .row.g-4 */
+}
+
+.concesionarias-container .concesionaria {
+  flex: 1 1 300px; /* ancho mínimo 300px, se ajusta automáticamente */
+  max-width: 350px;
+}
+
+/* -------------------------
+   ⭐ NUEVO: Estrellas de puntuación
+   ------------------------- */
+.stars {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.star {
+  font-size: 24px;
+  color: lightgray;
+  margin: 0 3px;
+  transition: color 0.3s, transform 0.2s;
+}
+.star:hover {
+  transform: scale(1.2);
+  color: #f1c40f; /* hover amarillo */
+}
+.star.selected {
+  color: gold;
+}

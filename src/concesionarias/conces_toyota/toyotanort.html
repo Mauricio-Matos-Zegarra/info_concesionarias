@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toyota Norte - Concesionarias</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+
+  <style>
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .star {
+      font-size: 1.5rem;
+      color: gray;
+      transition: color 0.3s;
+    }
+    .star.selected,
+    .star:hover,
+    .star:hover ~ .star {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="../toyota.html">Volver a Toyota</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container mt-4">
+    <h2 class="text-center mb-4">Concesionarias de Toyota Norte</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Concesionaria 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/toyotn.jpg" class="card-img-top" alt="Concesionaria Toyota 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Autolux</h5>
+            <p class="card-text">Sur - Las Lomas, RN9, Y4600ADF San Salvador de Jujuy, Jujuy</p>
+            <div class="d-flex justify-content-center gap-2 mb-2">
+              <a href="../conces_toyota/cons_nort/toyot1.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Rating -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/toyotn2.jpg" class="card-img-top" alt="Concesionaria Toyota 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Homu S.A TOYOTA</h5>
+            <p class="card-text">Av. Gendarmería Nacional 860, P3600 COY, Formosa</p>
+            <div class="d-flex justify-content-center gap-2 mb-2">
+              <a href="../conces_toyota/cons_nort/toyot2.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Rating -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/logos/toyoytn3.jpg" class="card-img-top" alt="Concesionaria Toyota 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Derka y Vargas</h5>
+            <p class="card-text">RN89 Km. 74, Charata, Chaco</p>
+            <div class="d-flex justify-content-center gap-2 mb-2">
+              <a href="../conces_toyota/cons_nort/toyot3.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Rating -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="../toyota.html" class="btn btn-secondary">Volver</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <p>&copy; 2023 Concesionarias de Autos. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.querySelectorAll('.stars').forEach(starContainer => {
+      const stars = starContainer.querySelectorAll('.star');
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          starContainer.dataset.rating = index + 1;
+          stars.forEach((s, i) => {
+            s.classList.toggle('selected', i < index + 1);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

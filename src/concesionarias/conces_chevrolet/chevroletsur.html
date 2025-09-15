@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chevrolet Sur - Concesionarias</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+
+  <style>
+    .stars {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .star {
+      font-size: 25px;
+      color: lightgray;
+      margin: 0 3px;
+      transition: color 0.3s;
+    }
+    .star.selected {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="../chevrolet.html">Volver a Chevrolet</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container mt-4">
+    <h2 class="text-center mb-4">Concesionarias de Chevrolet Sur</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Concesionaria 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/chevrolet/chevs.jpg" class="card-img-top" alt="Concesionaria Chevrolet 1">
+          <div class="card-body text-center">
+            <h5 class="card-title">Capsa Trelew Concesionario Oficial Chevrolet</h5>
+            <p class="card-text">Av. Hipólito Yrigoyen 1430, U9100 Trelew, Chubut</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_chevrolet/cons_sur/chev1.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/chevrolet/chevs2.jpg" class="card-img-top" alt="Concesionaria Chevrolet 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Lago S.A. Sucursal Viedma</h5>
+            <p class="card-text">25 de Mayo 884, R8500EYV Viedma, Río Negro</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_chevrolet/cons_sur/chev2.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concesionaria 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="../../img/chevrolet/chevs3.jpg" class="card-img-top" alt="Concesionaria Chevrolet 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Akar Automotores Las Heras Concesionario Oficial Chevrolet</h5>
+            <p class="card-text">Gral Güemes 598, Z9200 Las Heras, Santa Cruz</p>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="../conces_chevrolet/cons_sur/chev3.html" class="btn btn-primary">Ver Información</a>
+            </div>
+            <!-- Sistema de puntuación -->
+            <div class="stars" data-rating="0">
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="../chevrolet.html" class="btn btn-secondary">Volver</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3 mt-5">
+    <p>&copy; 2023 Concesionarias de Autos. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Script para estrellas -->
+  <script>
+    document.querySelectorAll('.stars').forEach(starsContainer => {
+      const stars = starsContainer.querySelectorAll('.star');
+      stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+          starsContainer.dataset.rating = index + 1;
+          stars.forEach((s, i) => {
+            s.classList.toggle('selected', i < index + 1);
+          });
+          alert("Calificación registrada: " + (index + 1) + " estrellas");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
